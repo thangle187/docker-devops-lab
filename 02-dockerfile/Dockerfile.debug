@@ -28,6 +28,7 @@ COPY --from=builder /opt/venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 # 3. Copy mã nguồn và cấp quyền sở hữu cho appuser
+RUN chown -R appuser:appgroup /app
 COPY --chown=appuser:appgroup ./app ./app
 
 # 4. Chuyển sang chạy bằng quyền user thường
