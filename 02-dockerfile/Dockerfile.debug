@@ -1,3 +1,4 @@
+# Fix 4: Build with --no-cache to bypass stale layer cache and fetch latest package patches
 # Fix 2: Ensure uvicorn binds to 0.0.0.0 for external access
 # ================= STAGE 1: BUILDER =================
 FROM python:3.12-alpine AS builder
@@ -21,7 +22,7 @@ FROM python:3.12-alpine
 WORKDIR /app
 
 # 1. Tạo nhóm và tài khoản người dùng thường (non-root)
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+RUN apk add --no-cache curl && addgroup -S appgroup && adduser -S appuser -G appgroup
 
 # 2. Copy thư mục venv từ stage builder sang
 COPY --from=builder /opt/venv /opt/venv
