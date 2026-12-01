@@ -1,0 +1,23 @@
+FROM python:3.12-alpine
+
+# Khai báo biến nhận giá trị lúc build (mặc định là 0.1.0 nếu không truyền)
+ARG VERSION=0.1.0
+
+# Gắn nhãn chuẩn OCI cho Image
+LABEL org.opencontainers.image.source="https://github.com/thangle187/docker-devops-lab"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.description="CLI tool to check HTTP status of URLs"
+
+WORKDIR /cli
+
+# Copy script vào và cấp quyền cho user thường (nobody) để đảm bảo bảo mật non-root
+COPY --chown=nobody:nobody check_url.py .
+
+# Chạy dưới quyền non-root có sẵn trên Alpine
+USER nobody
+
+# Lệnh gốc cố định
+ENTRYPOINT ["python", "/cli/check_url.py"]
+
+# Tham số mặc định nếu người dùng không truyền URL nào
+CMD ["https://example.com"]
