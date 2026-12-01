@@ -1,3 +1,4 @@
+# Fix 5: Use exec form ENTRYPOINT so PID 1 receives SIGTERM directly
 # Fix 4: Build with --no-cache to bypass stale layer cache and fetch latest package patches
 # Fix 2: Ensure uvicorn binds to 0.0.0.0 for external access
 # ================= STAGE 1: BUILDER =================
