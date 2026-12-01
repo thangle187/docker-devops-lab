@@ -1,3 +1,4 @@
+# Fix 2: Ensure uvicorn binds to 0.0.0.0 for external access
 # ================= STAGE 1: BUILDER =================
 FROM python:3.12-alpine AS builder
 
